@@ -7,9 +7,9 @@
 (defn count-occurences
   "counts the number of occurrences of each distinct item in a sequence"
   [numbers]
-  (r/reduce
-    (fn [agg x] (assoc agg x (+ 1 (get agg x 0))))
-    {}
+  (r/fold 
+    (r/monoid #(merge-with + %1 %2) (constantly {}))
+    (fn [agg x] (update agg x (fnil inc 0)))
     numbers))
 
 (defn ordered-occuring 

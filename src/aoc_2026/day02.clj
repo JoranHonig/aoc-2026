@@ -2,7 +2,6 @@
   (:require [aoc.utils :as u]
             [clojure.core.reducers :as r]))
 
-; (def offset {"r" 0 "o" 1 "y" 2 "g" 3 "b" 4 "v" 5})
 (def offset (zipmap "roygbv" (range)))
 
 (defn distance [a b] (if (= a b) 6 (mod (- (offset b) (offset a)) 6))) 
@@ -24,10 +23,11 @@
       (apply str)
       (vector)
       (part1)))
- 
+
+(defn part2-alt [lines] (- (* 6 (count (first lines))) 5))
 
 (defn -main [& _]
   (let [in (u/lines 2)]
     (println "Part 1:" (part1 in))
-    (println "Part 2:" (part2 in))))
+    (println "Part 2:" (part2-alt in))))
 

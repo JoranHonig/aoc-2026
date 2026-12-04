@@ -2,10 +2,6 @@
   (:require [aoc.utils :as u]
             [clojure.core.reducers :as r]))
 
-(defn c-eq? [a b] (or (= a b) (= \? a) (= \? b)))
-(defn b-eq? [a b] (every? true? (map c-eq? a b)))
-(defn pick  [a b] (if (= a \?) b a))
-
 (defn pad [a l] 
   (concat a (repeat (- l (count a))\?)))
 

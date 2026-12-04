@@ -27,8 +27,8 @@
   [barcode length]
   (->> 
     (partition-all length barcode)
-    (reduce b-merge)
-    (some?)))
+    (reductions b-merge)
+    (every? some?)))
       
 
 (defn optimal-instruction-size 
@@ -41,7 +41,7 @@
 
 
 (defn part1 [lines] (->> lines (map optimal-instruction-size) (reduce +)))
-(defn part2 [lines] (->> lines (reduce concat) (optimal-instruction-size))) 
+(defn part2 [lines] (->> lines (apply str) (optimal-instruction-size))) 
 
 (defn -main [& _]
   (let [in (u/lines 4)]

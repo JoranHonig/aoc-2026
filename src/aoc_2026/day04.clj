@@ -1,9 +1,8 @@
 (ns aoc-2026.day04
-  (:require [aoc.utils :as u]
-            [clojure.core.reducers :as r]))
+  (:require [aoc.utils :as u]))
 
 (defn pad [a l] 
-  (concat a (repeat (- l (count a))\?)))
+  (concat a (repeat (- l (count a)) \?)))
 
 (defn c-merge [a b]
   (cond
@@ -29,18 +28,13 @@
 
 (defn optimal-instruction-size 
   [barcode]
-  (loop [length 1]
-    (if (valid-length-instructionset? barcode length)
-      length
-      (recur (inc length)))))
+  (first (filter #(valid-length-instructionset? barcode %) (iterate inc 1))))
 
 
-
-(defn part1 [lines] (->> lines (map optimal-instruction-size) (reduce +)))
+(defn part1 [lines] (transduce (map optimal-instruction-size) + lines))
 (defn part2 [lines] (->> lines (apply str) (optimal-instruction-size))) 
 
 (defn -main [& _]
   (let [in (u/lines 4)]
-    ; (println "most occurring: " (most-occuring in 5))
     (println "Part 1:" (part1 in))
     (println "Part 2:" (part2 in))))

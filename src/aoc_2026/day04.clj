@@ -28,8 +28,10 @@
 
 (defn optimal-instruction-size 
   [barcode]
-  (first (filter #(valid-length-instructionset? barcode %) (iterate inc 1))))
-
+  (->>
+    (iterate inc 1)
+    (filter #(valid-length-instructionset? barcode %)) 
+    (first)))
 
 (defn part1 [lines] (transduce (map optimal-instruction-size) + lines))
 (defn part2 [lines] (->> lines (apply str) (optimal-instruction-size))) 

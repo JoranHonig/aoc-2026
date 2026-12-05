@@ -46,7 +46,7 @@
         new   (set/difference (options-from-state x instructions) s)] 
       [(set/union new s) (into (disj w x) new)]))
 
-(defn f-possible-numbers 
+(defn possible-numbers 
   [instructions]
   (->> 
     [#{0} #{0}]
@@ -54,19 +54,6 @@
     (drop-while (comp seq second))
     (ffirst)))
 
-(defn possible-numbers 
-  [instructions]
-  (loop [numbers #{0}
-         new     [0]]
-    (if (empty? new) 
-      numbers
-      (let [cursor   (first new)
-            options  (set/difference (options-from-state cursor instructions) numbers)
-            new'     (into (rest new) options)
-            numbers' (set/union options numbers)]
-        (if (empty? new) numbers' (recur numbers' new'))))))
-          
-      
          
 (defn part1 [lines] 
   (->>
@@ -79,7 +66,7 @@
 (defn part2 [lines] 
   (->>
     (instructions-from-line (first lines))
-    (f-possible-numbers)
+    (possible-numbers)
     (reduce +)))
     
 

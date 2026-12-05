@@ -5,10 +5,7 @@
             [clojure.set :as set]
             [clojure.math.combinatorics :as combo]))
 
-
-(defn drop-last-char [s]
-  (subs s 0 (dec (count s))))
-
+(defn instructions-from-line [line] (->> (re-seq #"\[([^\]]+)\]" line) (map second) (map parse-instruction)))
 
 (defn parse-instruction
   [instruction]
@@ -36,8 +33,6 @@
   (let [res (evaluate-instruction state instruction)]
     (if (> res 9999) state res)))
      
-
-(defn instructions-from-line [line] (->> (re-seq #"\[([^\]]+)\]" line) (map second) (map parse-instruction)))
 
 (defn options-from-state [state instructions] (set (map #(truncated-evaluate-instruction state %) instructions)))
 
